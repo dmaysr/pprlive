@@ -1,0 +1,122 @@
+PPR LIVE (ANDROID APK): WOOCOMMERCE PRODUCT SETUP
+=================================================
+
+Products > Add New, then fill in each section below.
+
+---------------------------------------------------------------
+PRODUCT NAME
+---------------------------------------------------------------
+PPR Live: Primetime Power Radio App for Android
+
+Permalink / slug:  ppr-live-android-app
+
+
+---------------------------------------------------------------
+PRODUCT DESCRIPTION (large editor)
+---------------------------------------------------------------
+Switch the editor to the "Text" (or "Code") tab and paste the
+contents of long-description.html.
+
+
+---------------------------------------------------------------
+PRODUCT DATA BOX
+---------------------------------------------------------------
+Product type:  External/Affiliate product
+  (Visitors download right away. There's no cart or checkout for a
+  free app.)
+
+Product URL:
+  https://github.com/dmaysr/pprlive/releases/latest/download/PPR_Live-1.0.3.apk
+  (Works while the latest GitHub release contains PPR_Live-1.0.3.apk.
+  When you release a new version, change 1.0.3 in this link.)
+
+Button text:   Download Free APK
+
+Regular price: 0   (your theme then shows "Free" and a green button)
+
+App details tab (Apps & Plugins theme):
+    Tagline          | Primetime Power Radio, live on your Android phone
+    Current version  | 1.0.3
+    Last updated     | 2026-12-27
+    Platforms        | Android
+    Accent color     | #0000CC
+
+Inventory > SKU:  PPR-LIVE-ANDROID
+
+Attributes tab: add each as a custom attribute.
+  Tick "Visible on the product page" and leave "Used for variations" off.
+    Platform     | Android
+    Version      | 1.0.3
+    Requires     | Android 7.0 or newer
+    File size    | 1.5 MB
+    File type    | APK
+    Developer    | Primetime Power Radio
+    License      | Free
+    Ads          | None
+
+Advanced tab > Menu order: 0 (or lower than other products to list it first)
+
+
+---------------------------------------------------------------
+PRODUCT SHORT DESCRIPTION (bottom editor)
+---------------------------------------------------------------
+Text tab: paste the contents of short-description.html.
+
+
+---------------------------------------------------------------
+PRODUCT CATEGORIES (right sidebar)
+---------------------------------------------------------------
+Create if needed:
+  Apps
+    Android Apps    (child of Apps)
+Tick: Android Apps
+
+Tip: if a "Free" category fits how you organize the site, tick it too.
+
+
+---------------------------------------------------------------
+PRODUCT TAGS
+---------------------------------------------------------------
+radio app, live radio, android, apk, free app, internet radio,
+streaming, primetime power radio, ppr live, talk radio
+
+
+---------------------------------------------------------------
+PRODUCT IMAGE (right sidebar)
+---------------------------------------------------------------
+File: images/ppr-live-apk-main.png
+  Title:    PPR Live Android App
+  Alt text: PPR Live app for Android showing the Primetime Power Radio live player
+
+
+---------------------------------------------------------------
+PRODUCT GALLERY (right sidebar, in this order)
+---------------------------------------------------------------
+1. images/ppr-live-apk-features.png
+   Alt text: PPR Live features: always live, full screen, lock-screen
+             controls, auto-reconnect, private
+2. images/ppr-live-apk-install.png
+   Alt text: How to install the PPR Live APK in three steps
+
+
+---------------------------------------------------------------
+SEO (Yoast / Rank Math / AIOSEO, below the editor)
+---------------------------------------------------------------
+Focus keyphrase:  Primetime Power Radio app
+
+SEO title (under 60 characters):
+  PPR Live: Free Primetime Power Radio App for Android
+
+Meta description (under 160 characters):
+  Listen to Primetime Power Radio live on Android. Free app, no ads or
+  sign-up, always plays in real time. Download the PPR Live APK.
+
+
+---------------------------------------------------------------
+AFTER PUBLISHING
+---------------------------------------------------------------
+- Open the product on your phone and tap "Download Free APK" to
+  confirm the download starts.
+- When you release a new version: attach the new PPR_Live-<version>.apk to a new
+  GitHub release, then update the Version attribute and the "Version"
+  row in the long description. The button link stays the same.

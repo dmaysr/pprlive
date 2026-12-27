@@ -32,7 +32,14 @@ Product URL:
 
 Button text:   Download for Windows
 
-Regular price: leave blank
+Regular price: 0   (your theme then shows "Free" and a green button)
+
+App details tab (Apps & Plugins theme):
+    Tagline          | Primetime Power Radio, live on your Windows PC
+    Current version  | 1.0.3
+    Last updated     | 2026-12-27
+    Platforms        | Windows
+    Accent color     | #0000CC
 
 Inventory > SKU:  PPR-LIVE-WINDOWS
 

@@ -15,8 +15,9 @@ radio that uplifts, inspires, encourages and informs.
 |:---:|:---:|:---:|
 | <img src="screenshots/01-listen-live.png" width="240" alt="PPR Live start screen with the Listen Live button"> | <img src="screenshots/02-playing-live.png" width="240" alt="PPR Live playing the broadcast in real time"> | <img src="screenshots/03-ready-to-play.png" width="240" alt="PPR Live player stopped, ready to rejoin live"> |
 
-Store listings: Android images are in [`store/`](store/); the Windows product kit (images, descriptions,
-setup sheet and WooCommerce import file) is in [`store/windows/`](store/windows/).
+Store listings for appsandplugins.com: product kits (descriptions, setup sheet and WooCommerce import
+file) are in [`store/android/`](store/android/) and [`store/windows/`](store/windows/). Android images are in
+[`store/`](store/). Rebuild both import files with `python3 store/tools/make-import-csv.py`.
 
 ## What's in here
 
