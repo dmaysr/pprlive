@@ -1,6 +1,6 @@
 // PPR Live for Windows
-// Wraps the Primetime Power Radio live player in a desktop window with a tray icon,
-// so the stream keeps playing when the window is closed. The player itself handles
+// Wraps the Primetime Power Radio live player in a desktop window, with a tray icon
+// for quick controls. Closing the window quits the app. The player itself handles
 // real-time playback: Stop drops the connection, Play always rejoins live.
 
 const { app, BrowserWindow, Tray, Menu, shell, nativeImage, session } = require('electron');
@@ -20,7 +20,7 @@ app.setAppUserModelId('com.primetimepowershow.pprlive');
 
 /* ---------- settings ---------- */
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
-const defaults = { playOnOpen: true, startWithWindows: false, trayTipShown: false };
+const defaults = { playOnOpen: true, startWithWindows: false };
 let settings = { ...defaults };
 function loadSettings() {
   try { settings = { ...defaults, ...JSON.parse(fs.readFileSync(settingsFile(), 'utf8')) }; }
@@ -40,6 +40,13 @@ if (!app.requestSingleInstanceLock()) {
 let win = null;
 let tray = null;
 let quitting = false;
+
+function quitApp() {
+  if (quitting) return;
+  quitting = true;
+  if (tray) { tray.destroy(); tray = null; }
+  app.quit();
+}
 const launchedAtLogin = process.argv.includes('--startup');
 
 function playerUrl() {
@@ -105,21 +112,8 @@ function createWindow() {
     else if (input.control && input.key.toLowerCase() === 'r') { win.loadURL(playerUrl()); e.preventDefault(); }
   });
 
-  // Closing the window hides it to the tray; the stream keeps playing.
-  win.on('close', e => {
-    if (quitting) return;
-    e.preventDefault();
-    win.hide();
-    if (!settings.trayTipShown && tray) {
-      tray.displayBalloon({
-        iconType: 'info',
-        title: 'PPR Live is still playing',
-        content: 'Find it in the system tray. Right-click the icon to stop or quit.'
-      });
-      settings.trayTipShown = true;
-      saveSettings();
-    }
-  });
+  // The X button quits PPR Live completely: audio stops and the tray icon goes away.
+  win.on('closed', () => { win = null; quitApp(); });
 
   win.loadURL(playerUrl());
 }
@@ -169,7 +163,7 @@ function buildTrayMenu() {
     { type: 'separator' },
     { label: 'Primetime Power Radio website', click: () => shell.openExternal('https://primetimepowerradio.com') },
     { type: 'separator' },
-    { label: 'Quit PPR Live', click: () => { quitting = true; app.quit(); } }
+    { label: 'Quit PPR Live', click: quitApp }
   ]);
 }
 
@@ -194,5 +188,4 @@ app.whenReady().then(() => {
   createWindow();
 });
 
-app.on('before-quit', () => { quitting = true; });
-app.on('window-all-closed', () => { /* keep running in the tray */ });
+app.on('window-all-closed', quitApp);

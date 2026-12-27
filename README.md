@@ -5,7 +5,7 @@ radio that uplifts, inspires, encourages and informs.
 
 - **Web player:** https://primetimepowershow.com/mediaplayer/pprmediaplayerfull.html
 - **Android app:** `com.primetimepowershow.twa`, built from the web player with PWABuilder
-- **Windows app:** `PPR-Live-Setup-1.0.0.exe`, built from [`windows/`](windows/)
+- **Windows app:** `PPR-Live-Setup.exe`, built from [`windows/`](windows/)
 - **Privacy policy:** https://primetimepowershow.com/mediaplayer/privacy-policy.html
 
 ## Screenshots
@@ -62,9 +62,9 @@ Changes to the web player show up in the Android app automatically; no new app r
 
 `windows/` is a desktop app (Electron) that opens the live player in its own window.
 
-- **Tray:** closing the window keeps the stream playing in the system tray. Right-click the
-  tray icon to Play/Stop, go full screen, turn **Play when PPR Live opens** and
-  **Start with Windows** on or off, or quit.
+- **Closing:** the X button quits PPR Live completely.
+- **Tray:** while it's open, right-click the tray icon to Play/Stop, go full screen, turn
+  **Play when PPR Live opens** and **Start with Windows** on or off, or quit.
 - **Keys:** F11 full screen, Esc to leave it, Ctrl+R to reload. Keyboard and headset media
   keys work through Windows' media controls.
 - **Offline:** if the site can't be reached, an offline screen retries every 15 seconds.
@@ -78,7 +78,7 @@ Needs Node.js 22+ and NSIS (`makensis`). Works on Windows, macOS or Linux; no Wi
 ```bash
 cd windows
 npm install
-npm run dist        # creates dist/PPR-Live-Setup-<version>.exe
+npm run dist        # creates dist/PPR-Live-Setup.exe
 ```
 
 To release a new version, raise `version` in `windows/package.json` and `APP_VERSION` in

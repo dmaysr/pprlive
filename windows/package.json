@@ -1,7 +1,7 @@
 {
   "name": "ppr-live",
   "productName": "PPR Live",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Primetime Power Radio, live on your Windows PC",
   "author": "Primetime Power Radio <info@primetimepowerradio.com>",
   "homepage": "https://primetimepowerradio.com",
@@ -43,7 +43,7 @@
       ],
       "icon": "build/icon.ico",
       "signAndEditExecutable": false,
-      "artifactName": "PPR-Live-Setup-${version}.${ext}"
+      "artifactName": "PPR-Live-${version}.${ext}"
     },
     "electronLanguages": [
       "en-US"
