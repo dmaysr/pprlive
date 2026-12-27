@@ -8,7 +8,7 @@ RequestExecutionLevel user
 
 !define APP_NAME      "PPR Live"
 !define APP_EXE       "PPR Live.exe"
-!define APP_VERSION   "1.0.2"
+!define APP_VERSION   "1.0.3"
 !define PUBLISHER     "Primetime Power Radio"
 !define WEBSITE       "https://primetimepowerradio.com"
 !define UNINST_KEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\PPRLive"

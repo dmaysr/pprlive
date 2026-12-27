@@ -148,7 +148,7 @@ function applyLoginItem() {
 // Links menu: each opens in the user's default web browser.
 const LINKS = [
   { label: 'Primetime Power Radio', url: 'https://primetimepowerradio.com' },
-  { label: 'Primetime Power Show', url: 'https://primetimepowerradio.com' },
+  { label: 'Primetime Power Show', url: 'https://primetimepowershow.com' },
   { label: 'Be A Show Guest - Primetime Power Show', url: 'https://primetimepowershow.com/guestinterview' },
   { label: 'Media', url: 'https://primetimepowerradio.com/media' }
 ];
