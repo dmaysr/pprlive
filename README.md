@@ -4,8 +4,9 @@ The live player and Android app for **Primetime Power Radio**:
 radio that uplifts, inspires, encourages and informs.
 
 - **Web player:** https://primetimepowershow.com/mediaplayer/pprmediaplayerfull.html
-- **Android app:** `com.primetimepowershow.twa`, built from the web player with PWABuilder
-- **Windows app:** `PPR-Live-Setup.exe`, built from [`windows/`](windows/)
+- **Android app:** `PPR_Live.apk` 1.0.3 (build 3), package `com.primetimepowershow.twa`, built from the web player with PWABuilder
+- **Windows app:** `PPR-Live-Setup-<version>.zip` 1.0.3, built from [`windows/`](windows/)
+- Android and Windows releases share one version number.
 - **Privacy policy:** https://primetimepowershow.com/mediaplayer/privacy-policy.html
 
 ## Screenshots
