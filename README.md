@@ -81,11 +81,11 @@ Needs Node.js 22+ and NSIS (`makensis`). Works on Windows, macOS or Linux; no Wi
 ```bash
 cd windows
 npm install
-npm run dist        # creates dist/PPR-Live-Setup.exe
+npm run dist        # creates dist/PPR-Live-Setup.exe and dist/PPR-Live-Setup-<version>.zip
 ```
 
 To release a new version, raise `version` in `windows/package.json` and `APP_VERSION` in
-`windows/installer/installer.nsi`, then run `npm run dist`.
+`windows/installer/installer.nsi`, then run `npm run dist`. Share the versioned zip; browsers often block bare `.exe` downloads.
 
 The installer isn't code-signed, so Windows SmartScreen asks first-time users to click
 **More info > Run anyway**.

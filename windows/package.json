@@ -10,10 +10,11 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "npm run pack && makensis installer/installer.nsi",
+    "dist": "npm run pack && makensis installer/installer.nsi && node scripts/zip-installer.js",
     "pack": "electron-builder --win dir --x64"
   },
   "devDependencies": {
+    "7zip-bin": "5.2.0",
     "electron": "45.7.0",
     "electron-builder": "26.18.1",
     "resedit": "3.1.1"
