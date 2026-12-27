@@ -5,6 +5,7 @@ radio that uplifts, inspires, encourages and informs.
 
 - **Web player:** https://primetimepowershow.com/mediaplayer/pprmediaplayerfull.html
 - **Android app:** `com.primetimepowershow.twa`, built from the web player with PWABuilder
+- **Windows app:** `PPR-Live-Setup-1.0.0.exe`, built from [`windows/`](windows/)
 - **Privacy policy:** https://primetimepowershow.com/mediaplayer/privacy-policy.html
 
 ## Screenshots
@@ -56,6 +57,35 @@ Changes to the web player show up in the Android app automatically; no new app r
 
 > **The signing keystore is not in this repo, on purpose.** Keep it backed up privately.
 > Every update must be signed with the same key.
+
+## Windows app
+
+`windows/` is a desktop app (Electron) that opens the live player in its own window.
+
+- **Tray:** closing the window keeps the stream playing in the system tray. Right-click the
+  tray icon to Play/Stop, go full screen, turn **Play when PPR Live opens** and
+  **Start with Windows** on or off, or quit.
+- **Keys:** F11 full screen, Esc to leave it, Ctrl+R to reload. Keyboard and headset media
+  keys work through Windows' media controls.
+- **Offline:** if the site can't be reached, an offline screen retries every 15 seconds.
+- Like the Android app, it loads the player from the website, so player changes reach Windows
+  users without a new installer.
+
+### Building the installer
+
+Needs Node.js 22+ and NSIS (`makensis`). Works on Windows, macOS or Linux; no Wine needed.
+
+```bash
+cd windows
+npm install
+npm run dist        # creates dist/PPR-Live-Setup-<version>.exe
+```
+
+To release a new version, raise `version` in `windows/package.json` and `APP_VERSION` in
+`windows/installer/installer.nsi`, then run `npm run dist`.
+
+The installer isn't code-signed, so Windows SmartScreen asks first-time users to click
+**More info > Run anyway**.
 
 ## Address-bar fix (assetlinks.json)
 

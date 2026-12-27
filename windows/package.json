@@ -1,0 +1,52 @@
+{
+  "name": "ppr-live",
+  "productName": "PPR Live",
+  "version": "1.0.0",
+  "description": "Primetime Power Radio, live on your Windows PC",
+  "author": "Primetime Power Radio <info@primetimepowerradio.com>",
+  "homepage": "https://primetimepowerradio.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "npm run pack && makensis installer/installer.nsi",
+    "pack": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.1",
+    "resedit": "3.1.1"
+  },
+  "build": {
+    "appId": "com.primetimepowershow.pprlive",
+    "productName": "PPR Live",
+    "copyright": "\u00a9 2026 Primetime Power Radio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "afterPack": "scripts/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "PPR-Live-Setup-${version}.${ext}"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}
