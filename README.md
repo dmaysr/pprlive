@@ -62,6 +62,9 @@ Changes to the web player show up in the Android app automatically; no new app r
 
 `windows/` is a desktop app (Electron) that opens the live player in its own window.
 
+- **Menu bar:** *PPR Live* (Play/Stop, full screen, reload, settings, quit) and *Links*
+  (Primetime Power Radio, Primetime Power Show, Be A Show Guest, Media), which open in your
+  web browser. The tray menu has the same links.
 - **Closing:** the X button quits PPR Live completely.
 - **Tray:** while it's open, right-click the tray icon to Play/Stop, go full screen, turn
   **Play when PPR Live opens** and **Start with Windows** on or off, or quit.

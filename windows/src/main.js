@@ -67,7 +67,7 @@ function createWindow() {
     title: 'PPR Live',
     icon: ICON,
     backgroundColor: '#000000',
-    autoHideMenuBar: true,
+    autoHideMenuBar: false,
     webPreferences: {
       contextIsolation: true,
       sandbox: true,
@@ -75,7 +75,6 @@ function createWindow() {
       backgroundThrottling: false
     }
   });
-  win.removeMenu();
 
   win.once('ready-to-show', () => {
     if (launchedAtLogin) return;      // stay in the tray at sign-in
@@ -146,25 +145,66 @@ function applyLoginItem() {
   });
 }
 
+// Links menu: each opens in the user's default web browser.
+const LINKS = [
+  { label: 'Primetime Power Radio', url: 'https://primetimepowerradio.com' },
+  { label: 'Primetime Power Show', url: 'https://primetimepowerradio.com' },
+  { label: 'Be A Show Guest - Primetime Power Show', url: 'https://primetimepowershow.com/guestinterview' },
+  { label: 'Media', url: 'https://primetimepowerradio.com/media' }
+];
+const linkItems = () => LINKS.map(l => ({ label: l.label, click: () => shell.openExternal(l.url) }));
+
+const settingItems = () => [
+  {
+    label: 'Play when PPR Live opens', type: 'checkbox', checked: settings.playOnOpen,
+    click: item => { settings.playOnOpen = item.checked; saveSettings(); refreshMenus(); }
+  },
+  {
+    label: 'Start with Windows', type: 'checkbox', checked: settings.startWithWindows,
+    click: item => { settings.startWithWindows = item.checked; saveSettings(); applyLoginItem(); refreshMenus(); }
+  }
+];
+
+const toggleFullScreen = () => { showWindow(); if (win) win.setFullScreen(!win.isFullScreen()); };
+
+// Menu bar in the app window. Shortcuts are shown here but handled by
+// before-input-event, so they keep working in full screen (menu bar hidden).
+function buildAppMenu() {
+  return Menu.buildFromTemplate([
+    {
+      label: '&PPR Live',
+      submenu: [
+        { label: 'Play / Stop', accelerator: 'Space', registerAccelerator: false, click: togglePlay },
+        { label: 'Full screen', accelerator: 'F11', registerAccelerator: false, click: toggleFullScreen },
+        { label: 'Reload player', accelerator: 'Ctrl+R', registerAccelerator: false, click: () => win && win.loadURL(playerUrl()) },
+        { type: 'separator' },
+        ...settingItems(),
+        { type: 'separator' },
+        { label: 'Quit PPR Live', click: quitApp }
+      ]
+    },
+    { label: '&Links', submenu: linkItems() }
+  ]);
+}
+
 function buildTrayMenu() {
   return Menu.buildFromTemplate([
     { label: 'Open PPR Live', click: showWindow },
     { label: 'Play / Stop', click: togglePlay },
-    { label: 'Full screen', click: () => { showWindow(); win.setFullScreen(!win.isFullScreen()); } },
+    { label: 'Full screen', click: toggleFullScreen },
     { type: 'separator' },
-    {
-      label: 'Play when PPR Live opens', type: 'checkbox', checked: settings.playOnOpen,
-      click: item => { settings.playOnOpen = item.checked; saveSettings(); }
-    },
-    {
-      label: 'Start with Windows', type: 'checkbox', checked: settings.startWithWindows,
-      click: item => { settings.startWithWindows = item.checked; saveSettings(); applyLoginItem(); }
-    },
+    ...settingItems(),
     { type: 'separator' },
-    { label: 'Primetime Power Radio website', click: () => shell.openExternal('https://primetimepowerradio.com') },
+    { label: 'Links', submenu: linkItems() },
     { type: 'separator' },
     { label: 'Quit PPR Live', click: quitApp }
   ]);
+}
+
+// Keep the checkboxes in the window menu and the tray menu in step.
+function refreshMenus() {
+  Menu.setApplicationMenu(buildAppMenu());
+  if (tray) tray.setContextMenu(buildTrayMenu());
 }
 
 function createTray() {
@@ -184,6 +224,7 @@ app.whenReady().then(() => {
     cb(permission === 'fullscreen' || permission === 'mediaKeySystem');
   });
 
+  Menu.setApplicationMenu(buildAppMenu());
   createTray();
   createWindow();
 });
