@@ -1,0 +1,92 @@
+PPR LIVE FOR WINDOWS: WOOCOMMERCE PRODUCT SETUP
+===============================================
+
+Fastest: Products > Import > choose ppr-live-windows-woocommerce-import.csv >
+Continue > Run the importer. It fills in everything below except the slug and
+image alt text.
+
+---------------------------------------------------------------
+PRODUCT NAME
+---------------------------------------------------------------
+PPR Live for Windows: Primetime Power Radio Desktop App
+
+Permalink / slug:  ppr-live-windows-app
+
+
+---------------------------------------------------------------
+DESCRIPTIONS
+---------------------------------------------------------------
+Long description: Text (or Code) tab, paste long-description.html
+Short description: Text tab, paste short-description.html
+
+
+---------------------------------------------------------------
+PRODUCT DATA BOX
+---------------------------------------------------------------
+Product type:  External/Affiliate product
+
+Product URL:
+  https://github.com/dmaysr/pprlive/releases/latest/download/PPR-Live-Setup-1.0.3.zip
+  (Works while the latest GitHub release contains PPR-Live-Setup-1.0.3.zip.
+  When you release a new Windows version, change 1.0.3 in this link.)
+
+Button text:   Download for Windows
+
+Regular price: leave blank
+
+Inventory > SKU:  PPR-LIVE-WINDOWS
+
+Attributes (custom, "Visible on the product page" ticked):
+    Platform     | Windows 10, Windows 11
+    Version      | 1.0.3
+    Requires     | 64-bit Windows, internet connection
+    File size    | 108 MB (zip)
+    File type    | ZIP (installer)
+    Developer    | Primetime Power Radio
+    License      | Free
+    Ads          | None
+
+Linked Products > Upsells (optional): type "PPR Live" and pick the Android
+product, so each product page suggests the other. Do the same on the Android
+product, choosing this one.
+
+
+---------------------------------------------------------------
+CATEGORIES AND TAGS
+---------------------------------------------------------------
+Category:  Apps > Windows Apps
+Tags:      radio app, live radio, windows, desktop app, free app, internet radio,
+           streaming, primetime power radio, ppr live, talk radio
+
+
+---------------------------------------------------------------
+IMAGES
+---------------------------------------------------------------
+Product image: images/ppr-live-windows-main.png
+  Alt text: PPR Live for Windows showing the Primetime Power Radio live player
+
+Gallery, in this order:
+1. images/ppr-live-windows-features.png
+   Alt text: PPR Live for Windows features: Links menu, tray controls,
+             always live, media keys, start with Windows, auto-reconnect
+2. images/ppr-live-windows-install.png
+   Alt text: How to install PPR Live for Windows in three steps
+
+
+---------------------------------------------------------------
+SEO (Yoast / Rank Math)
+---------------------------------------------------------------
+Focus keyphrase:  Primetime Power Radio Windows app
+SEO title:        PPR Live for Windows: Free Primetime Power Radio App
+Meta description: Listen to Primetime Power Radio live on your Windows PC.
+                  Free desktop app with tray controls and a Links menu,
+                  always in real time. No ads or sign-up.
+
+
+---------------------------------------------------------------
+AFTER PUBLISHING
+---------------------------------------------------------------
+- Open the product, click "Download for Windows" and confirm the zip downloads.
+- New Windows version: attach the new zip (plus PPR_Live.apk) to a new GitHub
+  release, then update the Product URL, the Version attribute and the version
+  in both descriptions.
